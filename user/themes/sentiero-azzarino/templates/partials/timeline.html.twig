@@ -1,0 +1,64 @@
+<div class="timeline">
+    {% for waypoint in page.header.waypoints %}
+        <div class="timeline-item">
+            <h4>{{ loop.index }}. {{ waypoint.name }}</h4>
+            <p>{{ waypoint.description }}</p>
+            
+            <!-- Info tecniche del waypoint -->
+            <div class="waypoint-info">
+                {% if waypoint.elevation %}
+                    <div class="waypoint-elevation">
+                        <i class="fas fa-mountain"></i>
+                        <small>{{ waypoint.elevation }}</small>
+                    </div>
+                {% endif %}
+                
+                {% if waypoint.duration %}
+                    <div class="waypoint-duration">
+                        <i class="fas fa-clock"></i>
+                        <small>{{ waypoint.duration }}</small>
+                    </div>
+                {% endif %}
+                
+                {% if waypoint.coordinates %}
+                    <div class="waypoint-coordinates">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <small>{{ waypoint.coordinates }}</small>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Immagine del waypoint -->
+            {% if waypoint.image %}
+                <div class="waypoint-image">
+                    {% if page.media[waypoint.image] %}
+                        {{ page.media[waypoint.image].html('', '', 'waypoint-img') }}
+                        {% if waypoint.image_caption %}
+                            <div class="image-caption">{{ waypoint.image_caption }}</div>
+                        {% endif %}
+                    {% else %}
+                        <div class="image-placeholder image-small">
+                            <i class="fas fa-camera"></i>
+                            {{ waypoint.image|replace({'.jpg': '', '.png': '', '-': ' ', '_': ' '})|title }}
+                            {% if waypoint.image_caption %}
+                                <br><small>{{ waypoint.image_caption }}</small>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            <!-- Highlights/Punti di interesse -->
+            {% if waypoint.highlights %}
+                <div class="waypoint-highlights">
+                    <h5><i class="fas fa-star"></i> Da non perdere:</h5>
+                    <ul>
+                        {% for highlight in waypoint.highlights %}
+                            <li>{{ highlight }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>

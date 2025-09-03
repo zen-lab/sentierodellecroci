@@ -1,0 +1,71 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-mountain"></i> {{ site.title }}</h4>
+                <p>Scopri il Sentiero delle Croci di Azzarino, un percorso unico tra storia, natura e spiritualità nei Monti Lessini veronesi.</p>
+                
+                {% if theme.show_social and theme.social_links %}
+                    <div class="social-links">
+                        {% for social in theme.social_links %}
+                            <a href="{{ social.url }}" class="social-link" target="_blank" rel="noopener noreferrer">
+                                <i class="{{ social.icon }}"></i>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-map-marker-alt"></i> Contatti</h4>
+                {% if site.contact %}
+                    {% if site.contact.address %}
+                        <p><i class="fas fa-map-marker-alt"></i> {{ site.contact.address }}</p>
+                    {% endif %}
+                    {% if site.contact.phone %}
+                        <p><i class="fas fa-phone"></i> <a href="tel:{{ site.contact.phone }}">{{ site.contact.phone }}</a></p>
+                    {% endif %}
+                    {% if site.contact.email %}
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+                    {% endif %}
+                {% endif %}
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> Link Utili</h4>
+                <ul>
+                    <li><a href="https://www.visitlessinia.eu" target="_blank">Visit Lessinia</a></li>
+                    <li><a href="https://www.visitverona.it" target="_blank">Visit Verona</a></li>
+                    <li><a href="https://www.cimbri.it" target="_blank">Curatorium Cimbricum</a></li>
+                    <li><a href="https://www.lessinia.it" target="_blank">Parco Lessinia</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-info-circle"></i> Informazioni</h4>
+                <ul>
+                    <li><a href="{{ base_url }}/info">Come Arrivare</a></li>
+                    <li><a href="{{ base_url }}/info#meteo">Condizioni Meteo</a></li>
+                    <li><a href="{{ base_url }}/info#sicurezza">Sicurezza in Montagna</a></li>
+                    <li><a href="{{ base_url }}/info#contatti">Contatti Emergenza</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>{{ theme.footer_text ?: '© ' ~ "now"|date("Y") ~ ' ' ~ site.title ~ '. Tutti i diritti riservati.' }}</p>
+            
+            <div class="footer-disclaimers">
+                <p><small>
+                    <strong>Disclaimer:</strong> Le informazioni contenute in questo sito sono state raccolte da fonti ufficiali e verificate. 
+                    Consigliamo sempre di verificare le condizioni del sentiero prima di intraprendere l'escursione.
+                </small></p>
+                
+                <p><small>
+                    <strong>Fonti:</strong> Visit Lessinia, Visit Verona, Curatorium Cimbricum Veronense, 
+                    Parco Naturale Regionale della Lessinia, Comune di Velo Veronese.
+                </small></p>
+            </div>
+        </div>
+    </div>
+</footer>

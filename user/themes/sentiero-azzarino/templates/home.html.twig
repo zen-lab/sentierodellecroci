@@ -1,0 +1,77 @@
+{% extends 'default.html.twig' %}
+
+{% block hero %}
+    {% include 'partials/hero.html.twig' %}
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="section">
+            {{ page.content }}
+            
+            {% if page.header.features %}
+                <div class="features-section">
+                    <h2>Caratteristiche del Sentiero</h2>
+                    <div class="grid grid-3">
+                        {% for feature in page.header.features %}
+                            <div class="card">
+                                {% if feature.icon %}
+                                    <div class="feature-icon">
+                                        <i class="{{ feature.icon }}"></i>
+                                    </div>
+                                {% endif %}
+                                <h4>{{ feature.title }}</h4>
+                                <p>{{ feature.description }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+            
+            {% if page.header.highlights %}
+                <div class="highlights-section">
+                    <h2>Highlights del Percorso</h2>
+                    <div class="timeline">
+                        {% for highlight in page.header.highlights %}
+                            <div class="timeline-item">
+                                <h4>{{ highlight.name }}</h4>
+                                <p>{{ highlight.description }}</p>
+                                {% if highlight.image %}
+                                    <div class="highlight-image">
+                                        {% if page.media[highlight.image] %}
+                                            {{ page.media[highlight.image].html('', '', 'highlight-img') }}
+                                        {% else %}
+                                            <div class="image-placeholder image-small">
+                                                <i class="fas fa-camera"></i>
+                                                {{ highlight.image|replace({'.jpg': '', '.png': '', '-': ' ', '_': ' '})|title }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        {% if page.header.cta_section %}
+            <div class="cta-section">
+                <h3>{{ page.header.cta_section.title }}</h3>
+                <p>{{ page.header.cta_section.description }}</p>
+                {% if page.header.cta_section.buttons %}
+                    <div class="cta-buttons">
+                        {% for button in page.header.cta_section.buttons %}
+                            <a href="{{ button.url }}" class="btn {{ button.class ?: 'btn-primary' }}">
+                                {% if button.icon %}
+                                    <i class="{{ button.icon }}"></i>
+                                {% endif %}
+                                {{ button.text }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

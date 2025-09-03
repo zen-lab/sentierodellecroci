@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="{{ grav.language.getActive ?: grav.config.site.default_lang }}">
+<head>
+    {% block head %}
+        <meta charset="utf-8" />
+        <title>{% if header.title %}{{ header.title|e('html') }} | {% endif %}{{ site.title|e('html') }}</title>
+        
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        {% if template_from_string is defined %}
+            {% include 'partials/metadata.html.twig' ignore missing %}
+        {% else %}
+            <meta name="description" content="{{ page.header.description ?: site.description }}">
+            <meta name="keywords" content="{{ page.header.keywords ?: 'Azzarino, Lessinia, Cimbri' }}">
+        {% endif %}
+        
+        <link rel="icon" type="image/png" href="{{ url('theme://images/favicon.png') }}">
+        <link rel="canonical" href="{{ page.url(true, true) }}">
+        
+        {% block stylesheets %}
+            {% do assets.addCss('theme://css/sentiero.css', 98) %}
+            {% do assets.addCss('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css', 99) %}
+            {{ assets.css() }}
+        {% endblock %}
+        
+        {% block javascripts %}
+            {% do assets.addJs('theme://js/sentiero.js', { 'group': 'bottom' }) %}
+        {% endblock %}
+    {% endblock head %}
+</head>
+<body id="top" class="{{ page.header.body_classes }}">
+    {% block header %}
+        {% include 'partials/header.html.twig' ignore missing %}
+    {% endblock %}
+    
+    {% block breadcrumbs %}
+        {% if theme.show_breadcrumbs and not page.home %}
+            {% include 'partials/breadcrumbs.html.twig' ignore missing %}
+        {% endif %}
+    {% endblock %}
+    
+    {% block hero %}
+        {% if page.template == 'home' or page.header.hero %}
+            {% include 'partials/hero.html.twig' ignore missing %}
+        {% endif %}
+    {% endblock %}
+    
+    <main class="main-content">
+        {% block content %}
+            <div class="container">
+                {% if page.header.image %}
+                    <div class="page-image">
+                        {{ page.media[page.header.image].html('', '', 'page-hero-image') }}
+                    </div>
+                {% endif %}
+                
+                <div class="section">
+                    {% if page.title and page.template != 'home' %}
+                        <h1>{{ page.title }}</h1>
+                    {% endif %}
+                    
+                    {{ page.content }}
+                    
+                    {% if page.header.trail_info %}
+                        {% include 'partials/trail-info.html.twig' ignore missing %}
+                    {% endif %}
+                    
+                    {% if page.header.waypoints %}
+                        {% include 'partials/timeline.html.twig' ignore missing %}
+                    {% endif %}
+                    
+                    {% if page.header.gallery %}
+                        {% include 'partials/gallery.html.twig' ignore missing %}
+                    {% endif %}
+                    
+                    {% if page.header.table_data %}
+                        {% include 'partials/data-table.html.twig' ignore missing %}
+                    {% endif %}
+                </div>
+            </div>
+        {% endblock %}
+    </main>
+    
+    {% block footer %}
+        {% include 'partials/footer.html.twig' ignore missing %}
+    {% endblock %}
+    
+    {% block bottom %}
+        {{ assets.js('bottom') }}
+        {% if theme.google_analytics %}
+            {% include 'partials/analytics.html.twig' ignore missing %}
+        {% endif %}
+    {% endblock %}
+</body>
+</html>

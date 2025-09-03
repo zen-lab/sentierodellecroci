@@ -1,0 +1,38 @@
+<header class="header" id="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <a href="{{ base_url }}">
+                    {% if theme.logo %}
+                        <img src="{{ url('theme://images/' ~ theme.logo) }}" alt="{{ site.title }}" class="logo-img">
+                    {% else %}
+                        <i class="fas fa-mountain"></i>
+                        {{ site.title }}
+                    {% endif %}
+                </a>
+            </div>
+            
+            <nav class="nav-container">
+                <ul class="navigation" id="navigation">
+                    {% for item in pages.children.visible %}
+                        <li class="nav-item">
+                            <a href="{{ item.url }}" 
+                               class="nav-link{% if item.active or item.activeChild %} active{% endif %}">
+                                {% if item.header.menu_icon %}
+                                    <i class="{{ item.header.menu_icon }}"></i>
+                                {% endif %}
+                                {{ item.menu }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+                
+                <div class="mobile-toggle" id="mobile-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </div>
+</header>

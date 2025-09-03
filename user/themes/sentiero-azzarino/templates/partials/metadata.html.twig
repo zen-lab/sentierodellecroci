@@ -1,0 +1,91 @@
+{% set robots = page.header.robots ? page.header.robots : 'index, follow' %}
+{% set description = page.header.description ? page.header.description : site.metadata.description %}
+{% set keywords = page.header.keywords ? page.header.keywords : site.metadata.keywords %}
+
+<meta name="description" content="{{ description }}">
+<meta name="keywords" content="{{ keywords }}">
+<meta name="robots" content="{{ robots }}">
+<meta name="author" content="{{ site.author.name }}">
+
+<!-- Open Graph -->
+<meta property="og:title" content="{{ page.title ? page.title ~ ' | ' ~ site.title : site.title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ page.url(true, true) }}">
+<meta property="og:site_name" content="{{ site.title }}">
+{% if page.header.image or theme.hero_image %}
+    <meta property="og:image" content="{{ page.media[page.header.image].url ?: url('theme://images/' ~ theme.hero_image) }}">
+{% endif %}
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title ? page.title ~ ' | ' ~ site.title : site.title }}">
+<meta name="twitter:description" content="{{ description }}">
+{% if page.header.image or theme.hero_image %}
+    <meta name="twitter:image" content="{{ page.media[page.header.image].url ?: url('theme://images/' ~ theme.hero_image) }}">
+{% endif %}
+
+<!-- Schema.org structured data -->
+{% if theme.enable_schema_markup %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    "name": "{{ page.title ?: site.title }}",
+    "description": "{{ description }}",
+    "url": "{{ page.url(true, true) }}",
+    {% if page.header.image or theme.hero_image %}
+    "image": "{{ page.media[page.header.image].url ?: url('theme://images/' ~ theme.hero_image) }}",
+    {% endif %}
+    "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Velo Veronese",
+        "addressRegion": "Veneto",
+        "addressCountry": "IT"
+    },
+    "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "45.6167",
+        "longitude": "11.0833"
+    },
+    "touristType": ["Hiking", "Cultural Tourism", "Nature Tourism"],
+    {% if page.header.trail_info %}
+    "additionalProperty": [
+        {
+            "@type": "PropertyValue",
+            "name": "Trail Length",
+            "value": "{{ page.header.trail_info.length }}"
+        },
+        {
+            "@type": "PropertyValue", 
+            "name": "Duration",
+            "value": "{{ page.header.trail_info.duration }}"
+        },
+        {
+            "@type": "PropertyValue",
+            "name": "Difficulty",  
+            "value": "{{ page.header.trail_info.difficulty }}"
+        }
+    ],
+    {% endif %}
+    "provider": {
+        "@type": "Organization",
+        "name": "{{ site.title }}",
+        "url": "{{ base_url }}"
+    }
+}
+</script>
+{% endif %}
+
+<!-- Additional meta tags for mobile -->
+<meta name="format-detection" content="telephone=no">
+<meta name="msapplication-tap-highlight" content="no">
+<meta name="theme-color" content="#8B4513">
+
+<!-- Preload critical resources -->
+<link rel="preload" href="{{ url('theme://css/sentiero.css') }}" as="style">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Georgia:wght@400;700&display=swap" as="style">
+
+<!-- DNS prefetch for external resources -->
+<link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+<link rel="dns-prefetch" href="//fonts.googleapis.com">

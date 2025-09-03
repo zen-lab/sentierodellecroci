@@ -1,0 +1,48 @@
+<div class="hero" {% if page.header.hero_image or theme.hero_image %}style="background-image: url('{{ page.media[page.header.hero_image].url ?: url('theme://images/' ~ theme.hero_image) }}')"{% endif %}>
+    <div class="container">
+        <div class="hero-content">
+            <h1>{{ page.header.hero_title ?: theme.hero_title ?: page.title }}</h1>
+            {% if page.header.hero_subtitle or theme.hero_subtitle %}
+                <p>{{ page.header.hero_subtitle ?: theme.hero_subtitle }}</p>
+            {% endif %}
+            
+            {% if page.header.stats or theme.stats %}
+                {% set stats = page.header.stats ?: theme.stats %}
+                {% if theme.enable_stats and stats %}
+                    <div class="hero-stats">
+                        {% for stat in stats %}
+                            <div class="stat">
+                                {% if stat.icon %}
+                                    <i class="{{ stat.icon }}"></i>
+                                {% endif %}
+                                <span class="stat-number">{{ stat.number }}</span>
+                                <span class="stat-label">{{ stat.label }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endif %}
+            
+            {% if page.header.hero_buttons %}
+                <div class="hero-buttons">
+                    {% for button in page.header.hero_buttons %}
+                        <a href="{{ button.url }}" class="btn {{ button.class ?: 'btn-primary' }}">
+                            {% if button.icon %}
+                                <i class="{{ button.icon }}"></i>
+                            {% endif %}
+                            {{ button.text }}
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% if page.header.hero_scroll_indicator %}
+        <div class="scroll-indicator">
+            <a href="#content" class="scroll-arrow">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    {% endif %}
+</div>

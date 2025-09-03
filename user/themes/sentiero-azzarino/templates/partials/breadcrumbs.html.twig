@@ -1,0 +1,26 @@
+<div class="breadcrumbs">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb-list">
+                <li class="breadcrumb-item">
+                    <a href="{{ base_url }}">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                </li>
+                
+                {% if page.parent and not page.parent.home %}
+                    {% for breadcrumb in page.parent.breadcrumbs %}
+                        <li class="breadcrumb-item">
+                            <a href="{{ breadcrumb.url }}">{{ breadcrumb.menu }}</a>
+                        </li>
+                    {% endfor %}
+                {% endif %}
+                
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ page.menu ?: page.title }}
+                </li>
+            </ol>
+        </nav>
+    </div>
+</div>

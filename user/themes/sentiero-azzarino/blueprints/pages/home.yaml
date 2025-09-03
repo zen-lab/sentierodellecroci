@@ -1,0 +1,199 @@
+title: Homepage
+extends@: default
+
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        content:
+          type: tab
+          title: 'Contenuto'
+          fields:
+            header.title:
+              type: text
+              label: 'Titolo Pagina'
+              size: large
+              
+            content:
+              type: markdown
+              label: 'Contenuto'
+              
+        hero:
+          type: tab
+          title: 'Hero Section'
+          fields:
+            header.template:
+              type: hidden
+              default: home
+              
+            header.hero:
+              type: toggle
+              label: 'Abilita Hero'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
+                
+            header.hero_title:
+              type: text
+              label: 'Titolo Hero'
+              placeholder: 'Il Sentiero delle Croci di Azzarino'
+              
+            header.hero_subtitle:
+              type: text
+              label: 'Sottotitolo Hero'
+              placeholder: 'Un viaggio nella storia e nella spiritualità'
+              
+            header.hero_image:
+              type: mediapicker
+              label: 'Immagine Hero'
+              folder: 'self@'
+              preview_images: true
+              
+            header.hero_scroll_indicator:
+              type: toggle
+              label: 'Indicatore Scroll'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
+                
+            header.stats:
+              type: list
+              label: 'Statistiche Hero'
+              collapsed: false
+              fields:
+                .number:
+                  type: number
+                  label: 'Numero'
+                  validate:
+                    required: true
+                .label:
+                  type: text
+                  label: 'Etichetta'
+                  validate:
+                    required: true
+                .icon:
+                  type: text
+                  label: 'Icona FontAwesome'
+                  placeholder: 'fas fa-route'
+                  
+            header.hero_buttons:
+              type: list
+              label: 'Pulsanti Hero'
+              collapsed: false
+              fields:
+                .text:
+                  type: text
+                  label: 'Testo Pulsante'
+                  validate:
+                    required: true
+                .url:
+                  type: text
+                  label: 'URL'
+                  validate:
+                    required: true
+                .class:
+                  type: select
+                  label: 'Stile Pulsante'
+                  options:
+                    'btn-primary': 'Primario'
+                    'btn-secondary': 'Secondario'
+                  default: 'btn-primary'
+                .icon:
+                  type: text
+                  label: 'Icona'
+                  placeholder: 'fas fa-route'
+                  
+        features:
+          type: tab
+          title: 'Caratteristiche'
+          fields:
+            header.features:
+              type: list
+              label: 'Caratteristiche del Sentiero'
+              collapsed: false
+              fields:
+                .title:
+                  type: text
+                  label: 'Titolo'
+                  validate:
+                    required: true
+                .description:
+                  type: textarea
+                  label: 'Descrizione'
+                  validate:
+                    required: true
+                .icon:
+                  type: text
+                  label: 'Icona FontAwesome'
+                  placeholder: 'fas fa-scroll'
+                  
+            header.highlights:
+              type: list
+              label: 'Highlights del Percorso'
+              collapsed: false
+              fields:
+                .name:
+                  type: text
+                  label: 'Nome'
+                  validate:
+                    required: true
+                .description:
+                  type: textarea
+                  label: 'Descrizione'
+                  validate:
+                    required: true
+                .image:
+                  type: mediapicker
+                  label: 'Immagine'
+                  folder: 'self@'
+                  preview_images: true
+                  
+        cta:
+          type: tab
+          title: 'Call to Action'
+          fields:
+            header.cta_section.title:
+              type: text
+              label: 'Titolo CTA'
+              placeholder: "Pronto per l'avventura?"
+              
+            header.cta_section.description:
+              type: textarea
+              label: 'Descrizione CTA'
+              placeholder: "Preparati per un'esperienza indimenticabile"
+              
+            header.cta_section.buttons:
+              type: list
+              label: 'Pulsanti CTA'
+              collapsed: false
+              fields:
+                .text:
+                  type: text
+                  label: 'Testo'
+                  validate:
+                    required: true
+                .url:
+                  type: text
+                  label: 'URL'
+                  validate:
+                    required: true
+                .class:
+                  type: select
+                  label: 'Stile'
+                  options:
+                    'btn-primary': 'Primario'
+                    'btn-secondary': 'Secondario'
+                  default: 'btn-primary'
+                .icon:
+                  type: text
+                  label: 'Icona'

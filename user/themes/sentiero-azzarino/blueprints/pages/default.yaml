@@ -1,0 +1,198 @@
+title: 'Pagina Standard'
+extends@: default
+
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        content:
+          type: tab
+          title: 'Contenuto'
+          fields:
+            header.title:
+              type: text
+              label: 'Titolo Pagina'
+              size: large
+              
+            content:
+              type: markdown
+              label: 'Contenuto'
+              
+        trail:
+          type: tab
+          title: 'Info Sentiero'
+          fields:
+            header.trail_info.start:
+              type: text
+              label: 'Punto di Partenza'
+              placeholder: 'Piazzale Crosara, Velo Veronese'
+              
+            header.trail_info.duration:
+              type: text
+              label: 'Durata'
+              placeholder: '3 ore di cammino'
+              
+            header.trail_info.length:
+              type: text
+              label: 'Lunghezza'
+              placeholder: '10 km (anello)'
+              
+            header.trail_info.elevation:
+              type: text
+              label: 'Dislivello'
+              placeholder: '150 metri circa'
+              
+            header.trail_info.difficulty:
+              type: select
+              label: 'Difficoltà'
+              options:
+                'T': 'Turistico (T)'
+                'E': 'Escursionistico (E)'
+                'EE': 'Escursionisti Esperti (EE)'
+                'EEA': 'Escursionisti Esperti con Attrezzatura (EEA)'
+              default: 'E'
+              
+            header.trail_info.season:
+              type: text
+              label: 'Stagione Consigliata'
+              placeholder: "Tutto l'anno (ottimale Apr-Nov)"
+              
+            header.trail_info.equipment:
+              type: text
+              label: 'Equipaggiamento'
+              placeholder: 'Scarpe da trekking, abbigliamento tecnico'
+              
+            header.trail_info.suitable_for:
+              type: text
+              label: 'Adatto a'
+              placeholder: 'Trekking, Mountain Bike, Nordic Walking'
+              
+            header.trail_info.gpx_download:
+              type: text
+              label: 'Link Download GPX'
+              placeholder: '/assets/sentiero-azzarino.gpx'
+              
+            header.trail_info.warnings:
+              type: list
+              label: 'Avvertenze'
+              collapsed: false
+              fields:
+                .:
+                  type: text
+                  label: 'Avvertenza'
+                  
+            header.trail_info.recommendations:
+              type: list
+              label: 'Consigli'
+              collapsed: false
+              fields:
+                .:
+                  type: text
+                  label: 'Consiglio'
+                  
+        waypoints:
+          type: tab
+          title: 'Tappe del Percorso'
+          fields:
+            header.waypoints:
+              type: list
+              label: 'Waypoints'
+              collapsed: false
+              fields:
+                .name:
+                  type: text
+                  label: 'Nome Tappa'
+                  validate:
+                    required: true
+                .description:
+                  type: textarea
+                  label: 'Descrizione'
+                  validate:
+                    required: true
+                .image:
+                  type: mediapicker
+                  label: 'Immagine'
+                  folder: 'self@'
+                  preview_images: true
+                .image_caption:
+                  type: text
+                  label: 'Didascalia Immagine'
+                .elevation:
+                  type: text
+                  label: 'Altitudine'
+                  placeholder: '1.170m'
+                .duration:
+                  type: text
+                  label: 'Tempo dalla Partenza'
+                  placeholder: '45 minuti'
+                .coordinates:
+                  type: text
+                  label: 'Coordinate GPS'
+                  placeholder: '45.6167°N, 11.0833°E'
+                .highlights:
+                  type: list
+                  label: 'Punti di Interesse'
+                  collapsed: false
+                  fields:
+                    .:
+                      type: text
+                      label: 'Punto di Interesse'
+                      
+        gallery:
+          type: tab
+          title: 'Galleria Immagini'
+          fields:
+            header.gallery:
+              type: list
+              label: 'Immagini Galleria'
+              collapsed: false
+              fields:
+                .file:
+                  type: mediapicker
+                  label: 'File Immagine'
+                  folder: 'self@'
+                  preview_images: true
+                  validate:
+                    required: true
+                .caption:
+                  type: text
+                  label: 'Didascalia'
+                  
+            header.gallery_lightbox:
+              type: toggle
+              label: 'Abilita Lightbox'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
+                
+        data:
+          type: tab
+          title: 'Tabelle Dati'
+          fields:
+            header.table_data.headers:
+              type: list
+              label: 'Intestazioni Tabella'
+              collapsed: false
+              fields:
+                .:
+                  type: text
+                  label: 'Intestazione'
+                  
+            header.table_data.rows:
+              type: list
+              label: 'Righe Tabella'
+              collapsed: false
+              fields:
+                .:
+                  type: list
+                  label: 'Cella'
+                  fields:
+                    .:
+                      type: text
+                      label: 'Contenuto Cella'

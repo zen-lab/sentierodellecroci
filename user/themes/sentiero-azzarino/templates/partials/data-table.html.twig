@@ -1,0 +1,22 @@
+{% if page.header.table_data %}
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                {% for header in page.header.table_data.headers %}
+                    <th>{{ header }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in page.header.table_data.rows %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}

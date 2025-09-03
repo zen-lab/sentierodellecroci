@@ -1,0 +1,53 @@
+enabled: true
+hero_title: 'Il Sentiero delle Croci di Azzarino'
+hero_subtitle: 'Un viaggio nella storia e nella spiritualità dei Monti Lessini'
+hero_image: 'hero-azzarino.jpg'
+enable_stats: true
+stats:
+  - number: 10
+    label: 'km di percorso'
+    icon: 'fas fa-route'
+  - number: 150
+    label: 'metri di dislivello'
+    icon: 'fas fa-mountain'
+  - number: 17
+    label: 'contrade storiche'
+    icon: 'fas fa-home'
+  - number: 13
+    label: 'Comuni Cimbri'
+    icon: 'fas fa-map-marked-alt'
+
+# Schema colori
+primary_color: '#8B4513'
+secondary_color: '#CD853F'
+accent_color: '#A0522D'
+text_color: '#2c3e2c'
+background_color: '#f5f1e8'
+
+# Navigazione
+show_breadcrumbs: true
+sticky_nav: true
+logo: ''
+
+# Footer
+footer_text: '© 2024 Ente Turismo Lessinia. Tutti i diritti riservati.'
+show_social: true
+social_links:
+  - platform: 'facebook'
+    url: 'https://facebook.com/lessinia'
+    icon: 'fab fa-facebook-f'
+  - platform: 'instagram'
+    url: 'https://instagram.com/lessinia'
+    icon: 'fab fa-instagram'
+  - platform: 'email'
+    url: 'mailto:info@visitlessinia.eu'
+    icon: 'fas fa-envelope'
+
+# SEO e Performance
+google_analytics: ''
+enable_schema_markup: true
+enable_open_graph: true
+enable_twitter_cards: true
+image_quality: 85
+responsive_images: true
+lazy_loading: true

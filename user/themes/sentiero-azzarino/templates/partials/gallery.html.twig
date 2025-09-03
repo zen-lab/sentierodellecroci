@@ -1,0 +1,37 @@
+<div class="image-gallery">
+    {% for image in page.header.gallery %}
+        <div class="gallery-item">
+            {% if page.media[image.file] %}
+                <figure>
+                    {{ page.media[image.file].html('', '', 'gallery-image') }}
+                    {% if image.caption %}
+                        <figcaption class="image-caption">{{ image.caption }}</figcaption>
+                    {% endif %}
+                </figure>
+            {% else %}
+                <div class="image-placeholder">
+                    <i class="fas fa-camera"></i>
+                    {{ image.file|replace({'.jpg': '', '.png': '', '-': ' ', '_': ' '})|title }}
+                    {% if image.caption %}
+                        <br><small>{{ image.caption }}</small>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+
+{% if page.header.gallery_lightbox %}
+    <!-- Lightbox functionality will be added via JavaScript -->
+    <div id="lightbox" class="lightbox hidden">
+        <div class="lightbox-content">
+            <span class="lightbox-close">&times;</span>
+            <img class="lightbox-image" src="" alt="">
+            <div class="lightbox-caption"></div>
+            <div class="lightbox-nav">
+                <button class="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+{% endif %}

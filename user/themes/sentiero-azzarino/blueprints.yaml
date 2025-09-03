@@ -1,0 +1,271 @@
+name: 'Sentiero Azzarino'
+slug: sentiero-azzarino
+type: theme
+version: 1.0.0
+description: "Tema dedicato al Sentiero delle Croci di Azzarino nella Lessinia veronese"
+icon: map
+author:
+  name: 'Sviluppatore Lessinia'
+  email: 'dev@lessinia.it'
+  url: 'https://lessinia.it'
+homepage: https://github.com/lessinia/sentiero-azzarino-theme
+demo: https://sentiero-azzarino.lessinia.it
+keywords: grav, theme, lessinia, hiking, cimbri, azzarino, sentiero
+bugs: https://github.com/lessinia/sentiero-azzarino-theme/issues
+readme: https://github.com/lessinia/sentiero-azzarino-theme/blob/main/README.md
+license: MIT
+
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+
+form:
+  validation: loose
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        general:
+          type: tab
+          title: 'Impostazioni Generali'
+          fields:
+            hero_section:
+              type: section
+              title: 'Sezione Hero'
+              underline: true
+              
+            hero_title:
+              type: text
+              size: large
+              label: 'Titolo Hero'
+              default: 'Il Sentiero delle Croci di Azzarino'
+              
+            hero_subtitle:
+              type: text
+              size: large
+              label: 'Sottotitolo Hero'
+              default: 'Un viaggio nella storia e nella spiritualità dei Monti Lessini'
+              
+            hero_image:
+              type: filepicker
+              label: 'Immagine Hero'
+              folder: 'user/pages/01.home'
+              preview_images: true
+              
+            stats_section:
+              type: section
+              title: 'Statistiche Hero'
+              underline: true
+              
+            enable_stats:
+              type: toggle
+              label: 'Abilita Statistiche'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
+                
+            stats:
+              type: list
+              label: 'Statistiche Hero'
+              collapsed: false
+              fields:
+                .number:
+                  type: number
+                  label: 'Numero'
+                  validate:
+                    required: true
+                .label:
+                  type: text
+                  label: 'Etichetta'
+                  validate:
+                    required: true
+                .icon:
+                  type: text
+                  label: 'Icona (FontAwesome)'
+                  placeholder: 'fas fa-route'
+                  
+        colors:
+          type: tab
+          title: 'Colori e Stile'
+          fields:
+            color_section:
+              type: section
+              title: 'Schema Colori'
+              underline: true
+              
+            primary_color:
+              type: colorpicker
+              label: 'Colore Primario'
+              default: '#8B4513'
+              
+            secondary_color:
+              type: colorpicker
+              label: 'Colore Secondario'
+              default: '#CD853F'
+              
+            accent_color:
+              type: colorpicker
+              label: 'Colore Accent'
+              default: '#A0522D'
+              
+            text_color:
+              type: colorpicker
+              label: 'Colore Testo'
+              default: '#2c3e2c'
+              
+            background_color:
+              type: colorpicker
+              label: 'Colore Sfondo'
+              default: '#f5f1e8'
+              
+        navigation:
+          type: tab
+          title: 'Navigazione'
+          fields:
+            nav_section:
+              type: section
+              title: 'Menu di Navigazione'
+              underline: true
+              
+            show_breadcrumbs:
+              type: toggle
+              label: 'Mostra Breadcrumbs'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
+                
+            sticky_nav:
+              type: toggle
+              label: 'Navigazione Fissa'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
+                
+            logo:
+              type: filepicker
+              label: 'Logo del Sito'
+              folder: 'user/themes/sentiero-azzarino/images'
+              preview_images: true
+              help: 'Lascia vuoto per usare solo testo'
+                
+        footer:
+          type: tab
+          title: 'Footer'
+          fields:
+            footer_section:
+              type: section
+              title: 'Impostazioni Footer'
+              underline: true
+              
+            footer_text:
+              type: textarea
+              label: 'Testo Footer'
+              default: '© 2024 Ente Turismo Lessinia. Tutti i diritti riservati.'
+              
+            show_social:
+              type: toggle
+              label: 'Mostra Social Links'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
+                
+            social_links:
+              type: list
+              label: 'Link Social'
+              collapsed: false
+              fields:
+                .platform:
+                  type: select
+                  label: 'Piattaforma'
+                  options:
+                    facebook: Facebook
+                    instagram: Instagram
+                    twitter: Twitter
+                    youtube: YouTube
+                    email: Email
+                .url:
+                  type: url
+                  label: 'URL'
+                  validate:
+                    required: true
+                .icon:
+                  type: text
+                  label: 'Classe Icona'
+                  help: 'Es: fab fa-facebook-f'
+                  
+        advanced:
+          type: tab
+          title: 'Avanzate'
+          fields:
+            seo_section:
+              type: section
+              title: 'SEO e Performance'
+              underline: true
+              
+            google_analytics:
+              type: text
+              label: 'Google Analytics ID'
+              placeholder: 'G-XXXXXXXXXX'
+              help: 'Inserisci il tuo ID Google Analytics'
+              
+            enable_schema_markup:
+              type: toggle
+              label: 'Abilita Schema.org'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
+                
+            enable_open_graph:
+              type: toggle
+              label: 'Abilita Open Graph'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
+                
+            performance_section:
+              type: section
+              title: 'Performance'
+              underline: true
+              
+            image_quality:
+              type: range
+              label: 'Qualità Immagini'
+              default: 85
+              validate:
+                min: 50
+                max: 100
+                
+            lazy_loading:
+              type: toggle
+              label: 'Lazy Loading Immagini'
+              highlight: 1
+              default: 1
+              options:
+                1: 'Abilitato'
+                0: 'Disabilitato'
+              validate:
+                type: bool
